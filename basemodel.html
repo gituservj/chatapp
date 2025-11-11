@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Late-In Exception Chat - Base Model</title>
+    <link rel="stylesheet" href="chat-styles.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="header-title">
+                <div style="font-size: 24px;">🤖</div>
+                <div>
+                    <h2>Late-In Exception Manager</h2>
+                    <div class="model-badge">🔷 Base Model</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message assistant">
+                <div class="message-avatar">AI</div>
+                <div class="message-content">
+                    <p>Hello! I'm your AI assistant powered by the base GPT-4o-mini model.</p>
+                    <p style="margin-top: 10px;">Try asking:</p>
+                    <ul style="margin-top: 5px; margin-left: 20px;">
+                        <li>"Show me late-in records for Atlanta"</li>
+                        <li>"Give me an overview"</li>
+                        <li>"Filter by ATL and DFW"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+                <input 
+                    type="text" 
+                    class="chat-input" 
+                    id="chatInput" 
+                    placeholder="Type your message..."
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="send-button" id="sendButton" onclick="sendMessage()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="chat-base.js"></script>
+</body>
+</html>

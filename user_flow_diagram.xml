@@ -1,0 +1,139 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36" version="28.2.9">
+  <diagram name="User Flow - Fine-Tuned vs Base Model" id="user-flow">
+    <mxGraphModel dx="1081" dy="557" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="User Flow: Fine-Tuned Model vs Base Model Comparison" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="400" y="20" width="800" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="80" y="300" width="60" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="input" value="User Utterance&lt;br&gt;&lt;i&gt;e.g., &quot;Show me late-in records for Atlanta&quot;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="220" y="320" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1" parent="1" source="user" target="input" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="choice" value="User Selects Interface" style="rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="500" y="300" width="160" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1" parent="1" source="input" target="choice" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="finetuned-label" value="Fine-Tuned Model Path" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#0066CC" parent="1" vertex="1">
+          <mxGeometry x="700" y="140" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="finetuned-interface" value="finetuned.html&lt;br&gt;Chat Interface" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="720" y="200" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow3a" value="Fine-Tuned" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1;fontStyle=1;fontSize=11" parent="1" source="choice" target="finetuned-interface" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="finetuned-js" value="chat-finetuned.js&lt;br&gt;model_type: &#39;finetuned&#39;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11" parent="1" vertex="1">
+          <mxGeometry x="720" y="300" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow4a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1" parent="1" source="finetuned-interface" target="finetuned-js" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="finetuned-model" value="Azure OpenAI&lt;br&gt;Fine-Tuned Model&lt;br&gt;&lt;i&gt;1-mini-2025-04-14-myvjtest&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="720" y="400" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow5a" value="POST /api/chat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1;fontStyle=1;fontSize=10" parent="1" source="finetuned-js" target="finetuned-model" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="finetuned-response" value="JSON Function Call&lt;br&gt;{&quot;name&quot;: &quot;get_late_in_records&quot;,&lt;br&gt;&quot;arguments&quot;: {&quot;station&quot;: &quot;Atlanta&quot;}}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left" parent="1" vertex="1">
+          <mxGeometry x="720" y="520" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow6a" value="Response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1;fontStyle=1;fontSize=10" parent="1" source="finetuned-model" target="finetuned-response" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="base-label" value="Base Model Path" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#CC0000" parent="1" vertex="1">
+          <mxGeometry x="1020" y="140" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="base-interface" value="basemodel.html&lt;br&gt;Chat Interface" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="1040" y="200" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow3b" value="Base Model" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1;fontStyle=1;fontSize=11" parent="1" source="choice" target="base-interface" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="base-js" value="chat-base.js&lt;br&gt;model_type: &#39;base&#39;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11" parent="1" vertex="1">
+          <mxGeometry x="1040" y="300" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow4b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1" parent="1" source="base-interface" target="base-js" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="base-model" value="OpenAI API&lt;br&gt;Base Model&lt;br&gt;&lt;i&gt;gpt-4o-mini&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="1040" y="400" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow5b" value="POST /api/chat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1;fontStyle=1;fontSize=10" parent="1" source="base-js" target="base-model" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="base-response" value="JSON Function Call&lt;br&gt;{&quot;function&quot;: &quot;showLate&quot;,&lt;br&gt;&quot;parameters&quot;: {&quot;station&quot;: &quot;Atlanta&quot;}}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left" parent="1" vertex="1">
+          <mxGeometry x="1040" y="520" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow6b" value="Response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1;fontStyle=1;fontSize=10" parent="1" source="base-model" target="base-response" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="backend" value="Flask Backend (chat_backend.py)&lt;br&gt;Port 5001" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="800" y="660" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow7a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1" parent="1" source="finetuned-response" target="backend" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow7b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1" parent="1" source="base-response" target="backend" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="parser" value="Smart Function Parser&lt;br&gt;• Normalizes format&lt;br&gt;• Extracts station codes&lt;br&gt;• Maps function names" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=left" parent="1" vertex="1">
+          <mxGeometry x="800" y="760" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1" parent="1" source="backend" target="parser" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="database" value="PostgreSQL Database&lt;br&gt;late_in_exceptions table" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="870" y="900" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow9" value="Execute Query" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1;fontStyle=1;fontSize=10" parent="1" source="parser" target="database" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="results" value="Database Results&lt;br&gt;• Records fetched&lt;br&gt;• Formatted as JSON&lt;br&gt;• Sent to frontend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;align=left;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="800" y="1040" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow10" value="Return Data" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1;fontStyle=1;fontSize=10" parent="1" source="database" target="results" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="display-fine" value="Display Results&lt;br&gt;• Function call shown&lt;br&gt;• Data table rendered&lt;br&gt;• 19 records for Atlanta" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=left" parent="1" vertex="1">
+          <mxGeometry x="620" y="1040" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="display-base" value="Display Results&lt;br&gt;• Function call shown&lt;br&gt;• Data table rendered&lt;br&gt;• 19 records for Atlanta" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=left" parent="1" vertex="1">
+          <mxGeometry x="1130" y="1040" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow11a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1;dashed=1" parent="1" source="results" target="display-fine" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow11b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=classic;endFill=1;dashed=1" parent="1" source="results" target="display-base" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="differences" value="&lt;b&gt;Key Differences:&lt;/b&gt;&lt;br&gt;1. Fine-tuned uses Azure endpoint, Base uses OpenAI API&lt;br&gt;2. Fine-tuned returns {&quot;name&quot;, &quot;arguments&quot;}, Base may vary&lt;br&gt;3. Both normalized by backend to same format&lt;br&gt;4. Both execute same database queries&lt;br&gt;5. Both display identical results" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left" parent="1" vertex="1">
+          <mxGeometry x="200" y="900" width="400" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="80" y="900" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend1" value="Fine-Tuned Path" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10" parent="1" vertex="1">
+          <mxGeometry x="80" y="940" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2" value="Base Model Path" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10" parent="1" vertex="1">
+          <mxGeometry x="80" y="980" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend3" value="Shared Backend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10" parent="1" vertex="1">
+          <mxGeometry x="80" y="1020" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend4" value="Database" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=5;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10" parent="1" vertex="1">
+          <mxGeometry x="80" y="1060" width="100" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
